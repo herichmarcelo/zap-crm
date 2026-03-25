@@ -1,0 +1,63 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Fontes Inter/Outfit: carregadas em index.html (evita @import após o bundle do Tailwind). */
+
+body {
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  @apply bg-[#F0F2F5] text-[#111B21];
+}
+
+html.dark body {
+  @apply bg-slate-900 text-slate-100;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: 'Outfit', sans-serif;
+}
+
+/* Dashboard NeoZap */
+.font-display {
+  font-family: 'Space Grotesk', 'Outfit', sans-serif;
+}
+
+/** Números tabulares (substituto visual para “Stapel” da referência). */
+.font-stapel {
+  font-variant-numeric: tabular-nums;
+  font-family: 'Outfit', 'Inter', sans-serif;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.chat-bg {
+  background-color: #EFEAE2;
+  background-image: url("/background-chat.png");
+  background-repeat: repeat;
+  background-position: center;
+}
+
+@keyframes slideInUp {
+  from { transform: translateY(10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.animate-chat-in {
+  animation: slideInUp 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+

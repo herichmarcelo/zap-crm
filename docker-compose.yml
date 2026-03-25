@@ -1,0 +1,67 @@
+version: '3.9'
+
+services:
+  backend:
+    build:
+      context: ./backend
+    volumes:
+      - ./backend:/app
+      - backend-node-modules:/app/node_modules
+    environment:
+      - PORT=3000
+      - CHOKIDAR_USEPOLLING=true
+      - JWT_SECRET=local-jwt-secret
+      - DB_TYPE=postgres
+      - DB_HOST=crm-postgres
+      - DB_PORT=5432
+      - DB_USERNAME=crm
+      - DB_PASSWORD=crm123
+      - DB_DATABASE=whatsapp_crm
+      - TYPEORM_SYNCHRONIZE=true
+      # Primeiro login: cria admin se a tabela user estiver vazia (remova a senha depois se quiser)
+      - BOOTSTRAP_ADMIN_EMAIL=herich.marcelo@neozap.com
+      - BOOTSTRAP_ADMIN_PASSWORD=102030
+      - BOOTSTRAP_ADMIN_NAME=Herich Marcelo
+      # WhatsMiau is running outside this compose (Docker Desktop container on host)
+      - WHATS_MIAU_BASE_URL=http://host.docker.internal:8080
+      - WHATS_MIAU_API_KEY=7ee01a76b4
+      - WEBHOOK_API_KEY=local-webhook-api-key
+      # WhatsMiau container must reach the backend via host networking alias
+      - CRM_WEBHOOK_URL=http://host.docker.internal:3000/chat/webhook/whatsapp
+    ports:
+      - '3000:3000'
+    depends_on:
+      - crm-postgres
+
+  frontend:
+    build:
+      context: ./frontend
+    volumes:
+      - ./frontend:/app
+      - frontend-node-modules:/app/node_modules
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+      # Browser chama /api no mesmo host do Vite; o proxy encaminha ao serviço backend (evita localhost na máquina errada).
+      - VITE_API_URL=/api
+      - VITE_PROXY_TARGET=http://backend:3000
+    ports:
+      - '5173:5173'
+    depends_on:
+      - backend
+
+  crm-postgres:
+    image: postgres:16-alpine
+    environment:
+      - POSTGRES_USER=crm
+      - POSTGRES_PASSWORD=crm123
+      - POSTGRES_DB=whatsapp_crm
+    ports:
+      - '5433:5432'
+    volumes:
+      - crm-pg-data:/var/lib/postgresql/data
+
+volumes:
+  crm-pg-data:
+  backend-node-modules:
+  frontend-node-modules:
+

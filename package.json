@@ -1,0 +1,14 @@
+{
+  "name": "whatsapp-crm",
+  "private": true,
+  "description": "NeoZap — backend Nest + frontend Vite",
+  "scripts": {
+    "dev": "concurrently -n backend,frontend -c blue,green \"npm run start:dev --prefix backend\" \"wait-on -t 120000 tcp:127.0.0.1:3000 && npm run dev --prefix frontend\"",
+    "dev:all": "npm run dev",
+    "dev:parallel": "concurrently -n backend,frontend -c blue,green \"npm run start:dev --prefix backend\" \"npm run dev --prefix frontend\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "wait-on": "^8.0.3"
+  }
+}
