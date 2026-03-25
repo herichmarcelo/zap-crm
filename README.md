@@ -1,4 +1,7 @@
 # WhatsApp CRM (NeoZap)
+<img width="168" height="79" alt="Screenshot 2026-03-18 095248" src="https://github.com/user-attachments/assets/8811edac-229d-4238-be80-690e0d1b7c8a" />
+
+<img width="1910" height="898" alt="Screenshot 2026-03-25 104059" src="https://github.com/user-attachments/assets/3f630cdc-cc55-485c-b10a-d52bd1f5d0d3" />
 
 ## Desenvolvimento
 
